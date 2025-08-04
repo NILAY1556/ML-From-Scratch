@@ -8,7 +8,7 @@ from mlfromscratch.supervised_learning import ParticleSwarmOptimizedNN
 from mlfromscratch.utils import train_test_split, to_categorical, normalize, Plot
 from mlfromscratch.deep_learning import NeuralNetwork
 from mlfromscratch.deep_learning.layers import Activation, Dense
-from mlfromscratch.deep_learning.loss_functions import CrossEntropy
+from mlfromscratch.deep_learning.loss_functions import CategoricalCrossEntropy
 from mlfromscratch.deep_learning.optimizers import Adam
 
 def main():
@@ -22,7 +22,7 @@ def main():
 
     # Model builder
     def model_builder(n_inputs, n_outputs):    
-        model = NeuralNetwork(optimizer=Adam(), loss=CrossEntropy)
+        model = NeuralNetwork(optimizer=Adam(), loss=CategoricalCrossEntropy)
         model.add(Dense(16, input_shape=(n_inputs,)))
         model.add(Activation('relu'))
         model.add(Dense(n_outputs))

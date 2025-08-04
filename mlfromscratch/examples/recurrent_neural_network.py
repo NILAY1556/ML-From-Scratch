@@ -6,7 +6,7 @@ from mlfromscratch.deep_learning import NeuralNetwork
 from mlfromscratch.utils import train_test_split, to_categorical, normalize, Plot
 from mlfromscratch.utils import get_random_subsets, shuffle_data, accuracy_score
 from mlfromscratch.deep_learning.optimizers import StochasticGradientDescent, Adam, RMSprop, Adagrad, Adadelta
-from mlfromscratch.deep_learning.loss_functions import CrossEntropy
+from mlfromscratch.deep_learning.loss_functions import CategoricalCrossEntropy
 from mlfromscratch.utils.misc import bar_widgets
 from mlfromscratch.deep_learning.layers import RNN, Activation
 
@@ -45,7 +45,7 @@ def main():
 
     # Model definition
     clf = NeuralNetwork(optimizer=optimizer,
-                        loss=CrossEntropy)
+                        loss=CategoricalCrossEntropy)
     clf.add(RNN(10, activation="tanh", bptt_trunc=5, input_shape=(10, 61)))
     clf.add(Activation('softmax'))
     clf.summary("RNN")

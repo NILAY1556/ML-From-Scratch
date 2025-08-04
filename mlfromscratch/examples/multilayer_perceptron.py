@@ -9,7 +9,7 @@ from mlfromscratch.deep_learning import NeuralNetwork
 from mlfromscratch.utils import train_test_split, to_categorical, normalize, Plot
 from mlfromscratch.utils import get_random_subsets, shuffle_data, accuracy_score
 from mlfromscratch.deep_learning.optimizers import StochasticGradientDescent, Adam, RMSprop, Adagrad, Adadelta
-from mlfromscratch.deep_learning.loss_functions import CrossEntropy
+from mlfromscratch.deep_learning.loss_functions import CategoricalCrossEntropy
 from mlfromscratch.utils.misc import bar_widgets
 from mlfromscratch.deep_learning.layers import Dense, Dropout, Activation
 
@@ -35,7 +35,7 @@ def main():
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.4, seed=1)
 
     clf = NeuralNetwork(optimizer=optimizer,
-                        loss=CrossEntropy,
+                        loss=CategoricalCrossEntropy,
                         validation_data=(X_test, y_test))
 
     clf.add(Dense(n_hidden, input_shape=(n_features,)))

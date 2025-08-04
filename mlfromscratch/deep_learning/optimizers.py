@@ -112,19 +112,26 @@ class Adam():
         # Decay rates
         self.b1 = b1
         self.b2 = b2
+        self.t = 0  # time step for bias correction
 
     def update(self, w, grad_wrt_w):
         # If not initialized
         if self.m is None:
             self.m = np.zeros(np.shape(grad_wrt_w))
             self.v = np.zeros(np.shape(grad_wrt_w))
-        
+
+        # Increment time step
+        self.t += 1
+
+        # Update biased first and second moment estimates
         self.m = self.b1 * self.m + (1 - self.b1) * grad_wrt_w
         self.v = self.b2 * self.v + (1 - self.b2) * np.power(grad_wrt_w, 2)
 
-        m_hat = self.m / (1 - self.b1)
-        v_hat = self.v / (1 - self.b2)
+        # Compute bias-corrected estimates
+        m_hat = self.m / (1 - self.b1 ** self.t)
+        v_hat = self.v / (1 - self.b2 ** self.t)
 
+        # Parameter update
         self.w_updt = self.learning_rate * m_hat / (np.sqrt(v_hat) + self.eps)
 
         return w - self.w_updt

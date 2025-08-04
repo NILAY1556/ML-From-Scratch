@@ -635,6 +635,9 @@ class Activation(Layer):
         return self.activation_func(X)
 
     def backward_pass(self, accum_grad):
+        # Special-case: softmax with categorical cross-entropy passes gradient through
+        if self.activation_name == 'softmax':
+            return accum_grad
         return accum_grad * self.activation_func.gradient(self.layer_input)
 
     def output_shape(self):

@@ -11,7 +11,7 @@ from mlfromscratch.utils import train_test_split, to_categorical, normalize
 from mlfromscratch.utils import get_random_subsets, shuffle_data, Plot
 from mlfromscratch.utils.data_operation import accuracy_score
 from mlfromscratch.deep_learning.optimizers import StochasticGradientDescent, Adam, RMSprop, Adagrad, Adadelta
-from mlfromscratch.deep_learning.loss_functions import CrossEntropy
+from mlfromscratch.deep_learning.loss_functions import CategoricalCrossEntropy
 from mlfromscratch.utils.misc import bar_widgets
 from mlfromscratch.deep_learning.layers import Dense, Dropout, Conv2D, Flatten, Activation, MaxPooling2D
 from mlfromscratch.deep_learning.layers import AveragePooling2D, ZeroPadding2D, BatchNormalization, RNN
@@ -40,7 +40,7 @@ def main():
     X_test = X_test.reshape((-1,1,8,8))
 
     clf = NeuralNetwork(optimizer=optimizer,
-                        loss=CrossEntropy,
+                        loss=CategoricalCrossEntropy,
                         validation_data=(X_test, y_test))
 
     clf.add(Conv2D(n_filters=16, filter_shape=(3,3), stride=1, input_shape=(1,8,8), padding='same'))

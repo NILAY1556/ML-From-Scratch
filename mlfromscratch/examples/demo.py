@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 
 from mlfromscratch.utils import train_test_split, normalize, to_categorical, accuracy_score
 from mlfromscratch.deep_learning.optimizers import Adam
-from mlfromscratch.deep_learning.loss_functions import CrossEntropy
+from mlfromscratch.deep_learning.loss_functions import CategoricalCrossEntropy
 from mlfromscratch.deep_learning.activation_functions import Softmax
 from mlfromscratch.utils.kernels import *
 from mlfromscratch.supervised_learning import *
@@ -61,8 +61,8 @@ adaboost = Adaboost(n_clf = 8)
 naive_bayes = NaiveBayes()
 knn = KNN(k=4)
 logistic_regression = LogisticRegression()
-mlp = NeuralNetwork(optimizer=Adam(), 
-                    loss=CrossEntropy)
+mlp = NeuralNetwork(optimizer=Adam(),
+                    loss=CategoricalCrossEntropy)
 mlp.add(Dense(input_shape=(n_features,), n_units=64))
 mlp.add(Activation('relu'))
 mlp.add(Dense(n_units=64))

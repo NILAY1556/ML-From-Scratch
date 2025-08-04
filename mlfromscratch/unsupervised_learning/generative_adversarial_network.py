@@ -8,7 +8,7 @@ import progressbar
 from sklearn.datasets import fetch_mldata
 
 from mlfromscratch.deep_learning.optimizers import Adam
-from mlfromscratch.deep_learning.loss_functions import CrossEntropy
+from mlfromscratch.deep_learning.loss_functions import CategoricalCrossEntropy
 from mlfromscratch.deep_learning.layers import Dense, Dropout, Flatten, Activation, Reshape, BatchNormalization
 from mlfromscratch.deep_learning import NeuralNetwork
 
@@ -26,7 +26,7 @@ class GAN():
         self.latent_dim = 100
 
         optimizer = Adam(learning_rate=0.0002, b1=0.5)
-        loss_function = CrossEntropy
+        loss_function = CategoricalCrossEntropy
 
         # Build the discriminator
         self.discriminator = self.build_discriminator(optimizer, loss_function)
